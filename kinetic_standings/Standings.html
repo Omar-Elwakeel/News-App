@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#8dabff",
+              "primary-fixed": "#789dff",
+              "tertiary-fixed": "#ff955e",
+              "tertiary": "#ff833f",
+              "surface-dim": "#040a2f",
+              "on-tertiary-fixed": "#2f0e00",
+              "tertiary-fixed-dim": "#ff7f36",
+              "surface-container-low": "#080e38",
+              "primary-container": "#789dff",
+              "surface-bright": "#1d2660",
+              "surface": "#040a2f",
+              "on-error": "#490006",
+              "primary-dim": "#739aff",
+              "on-primary-container": "#001f57",
+              "on-tertiary-container": "#321000",
+              "error-container": "#9f0519",
+              "on-secondary": "#005d2c",
+              "inverse-primary": "#0e57d0",
+              "secondary-fixed-dim": "#24f07e",
+              "on-surface": "#e2e3ff",
+              "error-dim": "#d7383b",
+              "on-primary": "#00296f",
+              "on-secondary-fixed": "#004820",
+              "surface-container": "#0d1542",
+              "inverse-surface": "#fbf8ff",
+              "background": "#040a2f",
+              "secondary-container": "#006d35",
+              "primary": "#8dabff",
+              "tertiary-container": "#fd6c00",
+              "on-primary-fixed-variant": "#00276b",
+              "surface-variant": "#182056",
+              "on-surface-variant": "#a3a8d5",
+              "tertiary-dim": "#ff7520",
+              "on-secondary-fixed-variant": "#006832",
+              "secondary-dim": "#24f07e",
+              "inverse-on-surface": "#4d527a",
+              "on-primary-fixed": "#000000",
+              "on-tertiary": "#481900",
+              "on-secondary-container": "#e3ffe4",
+              "primary-fixed-dim": "#618eff",
+              "surface-container-lowest": "#000000",
+              "secondary": "#3fff8b",
+              "on-tertiary-fixed-variant": "#642600",
+              "surface-container-high": "#121a4c",
+              "on-error-container": "#ffa8a3",
+              "surface-container-highest": "#182056",
+              "outline-variant": "#3f456c",
+              "error": "#ff716c",
+              "on-background": "#e2e3ff",
+              "outline": "#6d739d",
+              "secondary-fixed": "#3fff8b"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md shadow-2xl shadow-blue-900/10 border-none">
+<div class="flex items-center justify-between px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-blue-400 italic font-space-grotesk">weNews</div>
+<nav class="hidden md:flex items-center gap-8 font-space-grotesk tracking-tight">
+<a class="text-slate-400 hover:text-slate-200 transition-colors" href="/index.html">Home</a>
+<a class="text-blue-400 border-b-2 border-blue-400 pb-1 font-bold" href="../kinetic_standings/Standings.html">Standings</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors" href="../kinetic_matches/matches.html">Live/Matches</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors" href="../kinetic_stats/Stats.html">Stats</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:bg-white/5 p-2 rounded-lg transition-transform scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4 w-full">
+
+<header class="mb-12">
+    <div class="flex gap-4 mb-6 flex-wrap">
+
+        <!-- 🔍 Search -->
+        <input id="searchInput" type="text" placeholder="Search team..."
+            class="px-4 py-2 rounded-lg text-black">
+
+        <!-- 🔄 League -->
+        <select id="leagueSelect" class="px-4 py-2 rounded-lg text-black">
+            <option value="152">Premier League</option>
+            <option value="302">La Liga</option>
+            <option value="207">Serie A</option>
+        </select>
+
+    </div>
+
+    <h1 class="text-5xl font-bold">League Table</h1>
+</header>
+
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+
+<thead>
+<tr>
+<th>Pos</th>
+<th>Team</th>
+<th>P</th>
+<th>W</th>
+<th>D</th>
+<th>L</th>
+<th>GF</th>
+<th>GA</th>
+<th>GD</th>
+<th>Pts</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+</div>
+
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 border-t border-slate-800/50 bg-black">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-10 w-full max-w-screen-2xl mx-auto">
+<div class="text-lg font-black text-slate-100 font-headline mb-6 md:mb-0">weNews CURATOR</div>
+<div class="flex flex-wrap justify-center gap-8 mb-8 md:mb-0">
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-blue-400 transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-blue-400 transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-blue-400 transition-colors" href="#">Advertising</a>
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-blue-400 transition-colors" href="#">Contact</a>
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-blue-400 transition-colors" href="#">Support</a>
+</div>
+<div class="text-slate-500 font-inter text-xs tracking-widest uppercase">
+                © 2026 weNews CURATOR. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<script src="standing api/standing.js"></script>
+</body>
+
+</html>
